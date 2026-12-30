@@ -1,0 +1,32 @@
+name: Build ArmorPaint Android APK
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download code
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Build Android project
+        run: |
+          cd paint
+          ../base/make --target android
+          cd build/ArmorPaint
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Save APK for download
+        uses: actions/upload-artifact@v4
+        with:
+          name: ArmorPaint-Android
+          path: paint/build/ArmorPaint/app/build/outputs/apk/debug/*.apk

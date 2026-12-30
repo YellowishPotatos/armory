@@ -1,5 +1,6 @@
 name: Build ArmorPaint Android APK
 on:
+  push:
   workflow_dispatch:
 
 jobs:
